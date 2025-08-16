@@ -1,0 +1,37 @@
+<% layout("layouts/boilerplate") %>
+<body>
+  <div class="container my-4">
+    <h1 class="text-center mb-4">All Listings</h1>
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+      <% for (let listing of allListings) { %>
+      <a class="listing-link" href="/listings/<%= listing._id %>">
+        <div class="cardd">
+          <div class="card h-100 listing-card">
+            <img
+              src="<%= listing.image.url %>"
+              alt="Listing image"
+              class="card-img-top"
+              style="height: 250px; object-fit: cover; border-radius: 1rem"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1512917774080-9991f1c4c750';"
+            />
+
+            <div class="card-img-overlay"></div>
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title"><%= listing.title %></h5>
+              <p class="card-text"><%= listing.description %></p>
+              <p class="card-text fw-bold">
+                &#8377; <%=listing.price.toLocaleString("en-IN") %> /night
+              </p>
+              <p class="card-text text-muted">
+                <%= listing.location %>, <%= listing.country %>
+              </p>
+            </div>
+          </div>
+        </div>
+      </a>
+      <% } %>
+    </div>
+  </div>
+</body>
